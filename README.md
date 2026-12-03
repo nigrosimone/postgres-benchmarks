@@ -199,9 +199,9 @@ Overall relative latency of each run
 ┌─────────┬─────┬─────────────────────────────────────────────┬───────────┬─────────┬──────────┐
 │ (index) │ Run │ CPU                                         │ pg-native │ pg      │ postgres │
 ├─────────┼─────┼─────────────────────────────────────────────┼───────────┼─────────┼──────────┤
-│ 0       │ 1   │ 'Intel(R) Xeon(R) 6975P-C (4 cores)'        │ '1.604'   │ '1.532' │ '1.007'  │
-│ 1       │ 2   │ 'AMD EPYC 7763 64-Core Processor (4 cores)' │ '1.500'   │ '1.420' │ '1.000'  │
-│ 2       │ 3   │ 'AMD EPYC 9V74 80-Core Processor (4 cores)' │ '1.549'   │ '1.434' │ '1.000'  │
+│ 0       │ 1   │ 'AMD EPYC 7763 64-Core Processor (4 cores)' │ '1.543'   │ '1.438' │ '1.000'  │
+│ 1       │ 2   │ 'AMD EPYC 9V74 80-Core Processor (4 cores)' │ '1.585'   │ '1.445' │ '1.000'  │
+│ 2       │ 3   │ 'Intel(R) Xeon(R) 6975P-C (4 cores)'        │ '1.624'   │ '1.503' │ '1.008'  │
 └─────────┴─────┴─────────────────────────────────────────────┴───────────┴─────────┴──────────┘
 
 === Final ranking over all runs ===
@@ -213,32 +213,32 @@ Sequential (9 groups)
 ┌─────────┬──────┬────────────────────────────────────┬──────────────────┬──────────────────┬────────────────┬───────────────┐
 │ (index) │      │ Task name                          │ Relative latency │ Slower than best │ Fastest median │ Outright wins │
 ├─────────┼──────┼────────────────────────────────────┼──────────────────┼──────────────────┼────────────────┼───────────────┤
-│ 0       │ '🥇' │ 'postgres (porsager/postgres)'     │ '1.000'          │ '-'              │ '9/9'          │ '8/9'         │
-│ 1       │ '🥈' │ 'pg (brianc/node-postgres)'        │ '1.590'          │ '+59.0%'         │ '0/9'          │ '0/9'         │
-│ 2       │ '🥉' │ 'pg-native (brianc/node-postgres)' │ '1.628'          │ '+62.8%'         │ '0/9'          │ '0/9'         │
+│ 0       │ '🥇' │ 'postgres (porsager/postgres)'     │ '1.000'          │ '-'              │ '9/9'          │ '9/9'         │
+│ 1       │ '🥈' │ 'pg (brianc/node-postgres)'        │ '1.596'          │ '+59.6%'         │ '0/9'          │ '0/9'         │
+│ 2       │ '🥉' │ 'pg-native (brianc/node-postgres)' │ '1.673'          │ '+67.3%'         │ '0/9'          │ '0/9'         │
 └─────────┴──────┴────────────────────────────────────┴──────────────────┴──────────────────┴────────────────┴───────────────┘
 
 Pipelined x10 (9 groups)
 ┌─────────┬──────┬────────────────────────────────────┬──────────────────┬──────────────────┬────────────────┬───────────────┐
 │ (index) │      │ Task name                          │ Relative latency │ Slower than best │ Fastest median │ Outright wins │
 ├─────────┼──────┼────────────────────────────────────┼──────────────────┼──────────────────┼────────────────┼───────────────┤
-│ 0       │ '🥇' │ 'postgres (porsager/postgres)'     │ '1.005'          │ '-'              │ '7/9'          │ '7/9'         │
-│ 1       │ '🥈' │ 'pg (brianc/node-postgres)'        │ '1.343'          │ '+33.7%'         │ '2/9'          │ '0/9'         │
-│ 2       │ '🥉' │ 'pg-native (brianc/node-postgres)' │ '1.477'          │ '+47.0%'         │ '0/9'          │ '0/9'         │
+│ 0       │ '🥇' │ 'postgres (porsager/postgres)'     │ '1.006'          │ '-'              │ '8/9'          │ '6/9'         │
+│ 1       │ '🥈' │ 'pg (brianc/node-postgres)'        │ '1.339'          │ '+33.1%'         │ '1/9'          │ '1/9'         │
+│ 2       │ '🥉' │ 'pg-native (brianc/node-postgres)' │ '1.499'          │ '+49.1%'         │ '0/9'          │ '0/9'         │
 └─────────┴──────┴────────────────────────────────────┴──────────────────┴──────────────────┴────────────────┴───────────────┘
 
 Overall (18 groups)
 ┌─────────┬──────┬────────────────────────────────────┬──────────────────┬──────────────────┬────────────────┬───────────────┐
 │ (index) │      │ Task name                          │ Relative latency │ Slower than best │ Fastest median │ Outright wins │
 ├─────────┼──────┼────────────────────────────────────┼──────────────────┼──────────────────┼────────────────┼───────────────┤
-│ 0       │ '🥇' │ 'postgres (porsager/postgres)'     │ '1.002'          │ '-'              │ '16/18'        │ '15/18'       │
-│ 1       │ '🥈' │ 'pg (brianc/node-postgres)'        │ '1.461'          │ '+45.8%'         │ '2/18'         │ '0/18'        │
-│ 2       │ '🥉' │ 'pg-native (brianc/node-postgres)' │ '1.551'          │ '+54.7%'         │ '0/18'         │ '0/18'        │
+│ 0       │ '🥇' │ 'postgres (porsager/postgres)'     │ '1.003'          │ '-'              │ '17/18'        │ '15/18'       │
+│ 1       │ '🥈' │ 'pg (brianc/node-postgres)'        │ '1.461'          │ '+45.7%'         │ '1/18'         │ '1/18'        │
+│ 2       │ '🥉' │ 'pg-native (brianc/node-postgres)' │ '1.584'          │ '+57.9%'         │ '0/18'         │ '0/18'        │
 └─────────┴──────┴────────────────────────────────────┴──────────────────┴──────────────────┴────────────────┴───────────────┘
 ```
 
 <details>
-<summary>Run 1: Intel(R) Xeon(R) 6975P-C</summary>
+<summary>Run 1: AMD EPYC 7763 64-Core Processor</summary>
 
 ```shell
 Running benchmarks... 
@@ -246,17 +246,17 @@ GC is exposed
 Pool size: 10
 Dependencies versions:
 {
-  "tinybench": "6.2.4",
+  "tinybench": "6.2.5",
   "pg": "8.23.1",
   "pg-native": "3.9.1",
   "libpq": "1.11.0",
   "pg-types": "4.1.0",
-  "postgres": "4.1.1"
+  "postgres": "4.2.0"
 }
 Database connectivity verified through: socket at /var/run/postgresql
 Pipeline mode: enabled for all clients
 PostgreSQL server: 18.7
-nodejs v26.13.1, CPU: Intel(R) Xeon(R) 6975P-C Cores: 4, RAM: 15.33 GB
+nodejs v26.14.0, CPU: AMD EPYC 7763 64-Core Processor Cores: 4, RAM: 15.61 GB
 Budget per query size and client: >=9000 ms split across 6 execution orders, >=5000 queries in each order
 
 === Sequential: one query at a time, pool of 10 connections ===
@@ -266,33 +266,33 @@ query_1 (pooled over 6 execution orders)
 ┌─────────┬────────────────────────────────────┬──────────────────┬──────────────────┬────────────────────────┬───────────┬─────────┐
 │ (index) │ Task name                          │ Latency avg (ns) │ Latency med (ns) │ Throughput avg (ops/s) │ Queries/s │ Samples │
 ├─────────┼────────────────────────────────────┼──────────────────┼──────────────────┼────────────────────────┼───────────┼─────────┤
-│ 0       │ 'pg-native (brianc/node-postgres)' │ '40195 ± 0.36%'  │ '33972'          │ 24879                  │ 24879     │ 223911  │
-│ 1       │ 'pg (brianc/node-postgres)'        │ '40833 ± 0.36%'  │ '34766'          │ 24490                  │ 24490     │ 220415  │
-│ 2       │ 'postgres (porsager/postgres)'     │ '33696 ± 0.34%'  │ '26622'          │ 29677                  │ 29677     │ 267098  │
+│ 0       │ 'pg-native (brianc/node-postgres)' │ '123809 ± 0.17%' │ '119403'         │ 8077                   │ 8077      │ 72696   │
+│ 1       │ 'pg (brianc/node-postgres)'        │ '127946 ± 0.24%' │ '121808'         │ 7816                   │ 7816      │ 70361   │
+│ 2       │ 'postgres (porsager/postgres)'     │ '103414 ± 0.17%' │ '99296'          │ 9670                   │ 9670      │ 87031   │
 └─────────┴────────────────────────────────────┴──────────────────┴──────────────────┴────────────────────────┴───────────┴─────────┘
-🤝 No clear winner, not faster in every execution order - lowest median: postgres (porsager/postgres) (26622 ns); lowest mean: postgres (porsager/postgres) (33696 ns)
+🏆 Winner: postgres (porsager/postgres) (99296 ns median, faster in all 6 execution orders)
 
 
 query_100 (pooled over 6 execution orders)
 ┌─────────┬────────────────────────────────────┬──────────────────┬──────────────────┬────────────────────────┬───────────┬─────────┐
 │ (index) │ Task name                          │ Latency avg (ns) │ Latency med (ns) │ Throughput avg (ops/s) │ Queries/s │ Samples │
 ├─────────┼────────────────────────────────────┼──────────────────┼──────────────────┼────────────────────────┼───────────┼─────────┤
-│ 0       │ 'pg-native (brianc/node-postgres)' │ '110918 ± 0.20%' │ '112609'         │ 9016                   │ 9016      │ 81144   │
-│ 1       │ 'pg (brianc/node-postgres)'        │ '111867 ± 0.28%' │ '114018'         │ 8939                   │ 8939      │ 80456   │
-│ 2       │ 'postgres (porsager/postgres)'     │ '69055 ± 0.28%'  │ '63539'          │ 14481                  │ 14481     │ 130335  │
+│ 0       │ 'pg-native (brianc/node-postgres)' │ '239374 ± 0.21%' │ '231011'         │ 4178                   │ 4178      │ 37601   │
+│ 1       │ 'pg (brianc/node-postgres)'        │ '240774 ± 0.28%' │ '228526'         │ 4153                   │ 4153      │ 37381   │
+│ 2       │ 'postgres (porsager/postgres)'     │ '153202 ± 0.18%' │ '146282'         │ 6527                   │ 6527      │ 58750   │
 └─────────┴────────────────────────────────────┴──────────────────┴──────────────────┴────────────────────────┴───────────┴─────────┘
-🏆 Winner: postgres (porsager/postgres) (63539 ns median, faster in all 6 execution orders)
+🏆 Winner: postgres (porsager/postgres) (146282 ns median, faster in all 6 execution orders)
 
 
 query_500 (pooled over 6 execution orders)
 ┌─────────┬────────────────────────────────────┬──────────────────┬──────────────────┬────────────────────────┬───────────┬─────────┐
 │ (index) │ Task name                          │ Latency avg (ns) │ Latency med (ns) │ Throughput avg (ops/s) │ Queries/s │ Samples │
 ├─────────┼────────────────────────────────────┼──────────────────┼──────────────────┼────────────────────────┼───────────┼─────────┤
-│ 0       │ 'pg-native (brianc/node-postgres)' │ '356925 ± 0.16%' │ '351355'         │ 2802                   │ 2802      │ 30000   │
-│ 1       │ 'pg (brianc/node-postgres)'        │ '340007 ± 0.23%' │ '333984'         │ 2941                   │ 2941      │ 30000   │
-│ 2       │ 'postgres (porsager/postgres)'     │ '179276 ± 0.24%' │ '174030'         │ 5578                   │ 5578      │ 50205   │
+│ 0       │ 'pg-native (brianc/node-postgres)' │ '634375 ± 0.12%' │ '625478'         │ 1576                   │ 1576      │ 30000   │
+│ 1       │ 'pg (brianc/node-postgres)'        │ '562847 ± 0.18%' │ '551209'         │ 1777                   │ 1777      │ 30000   │
+│ 2       │ 'postgres (porsager/postgres)'     │ '284733 ± 0.21%' │ '268562'         │ 3512                   │ 3512      │ 31842   │
 └─────────┴────────────────────────────────────┴──────────────────┴──────────────────┴────────────────────────┴───────────┴─────────┘
-🏆 Winner: postgres (porsager/postgres) (174030 ns median, faster in all 6 execution orders)
+🏆 Winner: postgres (porsager/postgres) (268562 ns median, faster in all 6 execution orders)
 
 === Pipelined: 10 concurrent queries on a single connection ===
 
@@ -301,33 +301,33 @@ query_1_pipelined_x10 (pooled over 6 execution orders)
 ┌─────────┬────────────────────────────────────┬──────────────────┬──────────────────┬────────────────────────┬───────────┬─────────┐
 │ (index) │ Task name                          │ Latency avg (ns) │ Latency med (ns) │ Throughput avg (ops/s) │ Queries/s │ Samples │
 ├─────────┼────────────────────────────────────┼──────────────────┼──────────────────┼────────────────────────┼───────────┼─────────┤
-│ 0       │ 'pg-native (brianc/node-postgres)' │ '215075 ± 0.39%' │ '209360'         │ 4650                   │ 46495     │ 41849   │
-│ 1       │ 'pg (brianc/node-postgres)'        │ '178127 ± 0.42%' │ '163336'         │ 5614                   │ 56140     │ 50529   │
-│ 2       │ 'postgres (porsager/postgres)'     │ '175079 ± 0.29%' │ '170180'         │ 5712                   │ 57117     │ 51409   │
+│ 0       │ 'pg-native (brianc/node-postgres)' │ '569501 ± 0.60%' │ '550107'         │ 1756                   │ 17559     │ 15806   │
+│ 1       │ 'pg (brianc/node-postgres)'        │ '509017 ± 1.21%' │ '475488'         │ 1965                   │ 19646     │ 17683   │
+│ 2       │ 'postgres (porsager/postgres)'     │ '496411 ± 0.38%' │ '467691'         │ 2014                   │ 20145     │ 18133   │
 └─────────┴────────────────────────────────────┴──────────────────┴──────────────────┴────────────────────────┴───────────┴─────────┘
-🤝 No clear winner, not faster in every execution order - lowest median: pg (brianc/node-postgres) (163336 ns); lowest mean: postgres (porsager/postgres) (175079 ns)
+🤝 No clear winner, not faster in every execution order - lowest median: postgres (porsager/postgres) (467691 ns); lowest mean: postgres (porsager/postgres) (496411 ns)
 
 
 query_100_pipelined_x10 (pooled over 6 execution orders)
-┌─────────┬────────────────────────────────────┬──────────────────┬──────────────────┬────────────────────────┬───────────┬─────────┐
-│ (index) │ Task name                          │ Latency avg (ns) │ Latency med (ns) │ Throughput avg (ops/s) │ Queries/s │ Samples │
-├─────────┼────────────────────────────────────┼──────────────────┼──────────────────┼────────────────────────┼───────────┼─────────┤
-│ 0       │ 'pg-native (brianc/node-postgres)' │ '663121 ± 0.36%' │ '614343'         │ 1508                   │ 15080     │ 13576   │
-│ 1       │ 'pg (brianc/node-postgres)'        │ '594711 ± 0.32%' │ '562148'         │ 1681                   │ 16815     │ 15137   │
-│ 2       │ 'postgres (porsager/postgres)'     │ '434581 ± 0.31%' │ '407878'         │ 2301                   │ 23011     │ 20712   │
-└─────────┴────────────────────────────────────┴──────────────────┴──────────────────┴────────────────────────┴───────────┴─────────┘
-🏆 Winner: postgres (porsager/postgres) (407878 ns median, faster in all 6 execution orders)
+┌─────────┬────────────────────────────────────┬───────────────────┬──────────────────┬────────────────────────┬───────────┬─────────┐
+│ (index) │ Task name                          │ Latency avg (ns)  │ Latency med (ns) │ Throughput avg (ops/s) │ Queries/s │ Samples │
+├─────────┼────────────────────────────────────┼───────────────────┼──────────────────┼────────────────────────┼───────────┼─────────┤
+│ 0       │ 'pg-native (brianc/node-postgres)' │ '1102117 ± 0.36%' │ '1068645'        │ 907                    │ 9073      │ 8171    │
+│ 1       │ 'pg (brianc/node-postgres)'        │ '1236816 ± 2.37%' │ '974600'         │ 809                    │ 8085      │ 7279    │
+│ 2       │ 'postgres (porsager/postgres)'     │ '827937 ± 0.36%'  │ '802307'         │ 1208                   │ 12078     │ 10873   │
+└─────────┴────────────────────────────────────┴───────────────────┴──────────────────┴────────────────────────┴───────────┴─────────┘
+🏆 Winner: postgres (porsager/postgres) (802307 ns median, faster in all 6 execution orders)
 
 
 query_500_pipelined_x10 (pooled over 6 execution orders)
 ┌─────────┬────────────────────────────────────┬───────────────────┬──────────────────┬────────────────────────┬───────────┬─────────┐
 │ (index) │ Task name                          │ Latency avg (ns)  │ Latency med (ns) │ Throughput avg (ops/s) │ Queries/s │ Samples │
 ├─────────┼────────────────────────────────────┼───────────────────┼──────────────────┼────────────────────────┼───────────┼─────────┤
-│ 0       │ 'pg-native (brianc/node-postgres)' │ '2731470 ± 0.41%' │ '2483993'        │ 366                    │ 3661      │ 3307    │
-│ 1       │ 'pg (brianc/node-postgres)'        │ '2861175 ± 0.61%' │ '2678118'        │ 350                    │ 3495      │ 3178    │
-│ 2       │ 'postgres (porsager/postgres)'     │ '1325822 ± 0.32%' │ '1284433'        │ 754                    │ 7542      │ 6790    │
+│ 0       │ 'pg-native (brianc/node-postgres)' │ '4272091 ± 0.23%' │ '4184663'        │ 234                    │ 2341      │ 3000    │
+│ 1       │ 'pg (brianc/node-postgres)'        │ '4897037 ± 2.06%' │ '3899683'        │ 204                    │ 2042      │ 3000    │
+│ 2       │ 'postgres (porsager/postgres)'     │ '2184887 ± 0.34%' │ '2144445'        │ 458                    │ 4577      │ 4123    │
 └─────────┴────────────────────────────────────┴───────────────────┴──────────────────┴────────────────────────┴───────────┴─────────┘
-🏆 Winner: postgres (porsager/postgres) (1284433 ns median, faster in all 6 execution orders)
+🏆 Winner: postgres (porsager/postgres) (2144445 ns median, faster in all 6 execution orders)
 
 
 === Final ranking ===
@@ -336,37 +336,37 @@ client of every group: 1.000 means fastest everywhere, 1.100 means 10% slower th
 on average. "Outright wins" counts only the groups whose winner was statistically clear.
 
 Sequential (3 groups)
+┌─────────┬──────┬────────────────────────────────────┬──────────────────┬──────────────────┬────────────────┬───────────────┐
+│ (index) │      │ Task name                          │ Relative latency │ Slower than best │ Fastest median │ Outright wins │
+├─────────┼──────┼────────────────────────────────────┼──────────────────┼──────────────────┼────────────────┼───────────────┤
+│ 0       │ '🥇' │ 'postgres (porsager/postgres)'     │ '1.000'          │ '-'              │ '3/3'          │ '3/3'         │
+│ 1       │ '🥈' │ 'pg (brianc/node-postgres)'        │ '1.579'          │ '+57.9%'         │ '0/3'          │ '0/3'         │
+│ 2       │ '🥉' │ 'pg-native (brianc/node-postgres)' │ '1.641'          │ '+64.1%'         │ '0/3'          │ '0/3'         │
+└─────────┴──────┴────────────────────────────────────┴──────────────────┴──────────────────┴────────────────┴───────────────┘
+
+Pipelined x10 (3 groups)
 ┌─────────┬──────┬────────────────────────────────────┬──────────────────┬──────────────────┬────────────────┬───────────────┐
 │ (index) │      │ Task name                          │ Relative latency │ Slower than best │ Fastest median │ Outright wins │
 ├─────────┼──────┼────────────────────────────────────┼──────────────────┼──────────────────┼────────────────┼───────────────┤
 │ 0       │ '🥇' │ 'postgres (porsager/postgres)'     │ '1.000'          │ '-'              │ '3/3'          │ '2/3'         │
-│ 1       │ '🥈' │ 'pg (brianc/node-postgres)'        │ '1.651'          │ '+65.1%'         │ '0/3'          │ '0/3'         │
-│ 2       │ '🥉' │ 'pg-native (brianc/node-postgres)' │ '1.659'          │ '+65.9%'         │ '0/3'          │ '0/3'         │
-└─────────┴──────┴────────────────────────────────────┴──────────────────┴──────────────────┴────────────────┴───────────────┘
-
-Pipelined x10 (3 groups)
-┌─────────┬──────┬────────────────────────────────────┬──────────────────┬──────────────────┬────────────────┬───────────────┐
-│ (index) │      │ Task name                          │ Relative latency │ Slower than best │ Fastest median │ Outright wins │
-├─────────┼──────┼────────────────────────────────────┼──────────────────┼──────────────────┼────────────────┼───────────────┤
-│ 0       │ '🥇' │ 'postgres (porsager/postgres)'     │ '1.014'          │ '-'              │ '2/3'          │ '2/3'         │
-│ 1       │ '🥈' │ 'pg (brianc/node-postgres)'        │ '1.422'          │ '+40.2%'         │ '1/3'          │ '0/3'         │
-│ 2       │ '🥉' │ 'pg-native (brianc/node-postgres)' │ '1.551'          │ '+53.0%'         │ '0/3'          │ '0/3'         │
+│ 1       │ '🥈' │ 'pg (brianc/node-postgres)'        │ '1.310'          │ '+31.0%'         │ '0/3'          │ '0/3'         │
+│ 2       │ '🥉' │ 'pg-native (brianc/node-postgres)' │ '1.451'          │ '+45.1%'         │ '0/3'          │ '0/3'         │
 └─────────┴──────┴────────────────────────────────────┴──────────────────┴──────────────────┴────────────────┴───────────────┘
 
 Overall (6 groups)
 ┌─────────┬──────┬────────────────────────────────────┬──────────────────┬──────────────────┬────────────────┬───────────────┐
 │ (index) │      │ Task name                          │ Relative latency │ Slower than best │ Fastest median │ Outright wins │
 ├─────────┼──────┼────────────────────────────────────┼──────────────────┼──────────────────┼────────────────┼───────────────┤
-│ 0       │ '🥇' │ 'postgres (porsager/postgres)'     │ '1.007'          │ '-'              │ '5/6'          │ '4/6'         │
-│ 1       │ '🥈' │ 'pg (brianc/node-postgres)'        │ '1.532'          │ '+52.1%'         │ '1/6'          │ '0/6'         │
-│ 2       │ '🥉' │ 'pg-native (brianc/node-postgres)' │ '1.604'          │ '+59.3%'         │ '0/6'          │ '0/6'         │
+│ 0       │ '🥇' │ 'postgres (porsager/postgres)'     │ '1.000'          │ '-'              │ '6/6'          │ '5/6'         │
+│ 1       │ '🥈' │ 'pg (brianc/node-postgres)'        │ '1.438'          │ '+43.8%'         │ '0/6'          │ '0/6'         │
+│ 2       │ '🥉' │ 'pg-native (brianc/node-postgres)' │ '1.543'          │ '+54.3%'         │ '0/6'          │ '0/6'         │
 └─────────┴──────┴────────────────────────────────────┴──────────────────┴──────────────────┴────────────────┴───────────────┘
 ```
 
 </details>
 
 <details>
-<summary>Run 2: AMD EPYC 7763 64-Core Processor</summary>
+<summary>Run 2: AMD EPYC 9V74 80-Core Processor</summary>
 
 ```shell
 Running benchmarks... 
@@ -374,17 +374,17 @@ GC is exposed
 Pool size: 10
 Dependencies versions:
 {
-  "tinybench": "6.2.4",
+  "tinybench": "6.2.5",
   "pg": "8.23.1",
   "pg-native": "3.9.1",
   "libpq": "1.11.0",
   "pg-types": "4.1.0",
-  "postgres": "4.1.1"
+  "postgres": "4.2.0"
 }
 Database connectivity verified through: socket at /var/run/postgresql
 Pipeline mode: enabled for all clients
 PostgreSQL server: 18.7
-nodejs v26.13.1, CPU: AMD EPYC 7763 64-Core Processor Cores: 4, RAM: 15.61 GB
+nodejs v26.14.0, CPU: AMD EPYC 9V74 80-Core Processor Cores: 4, RAM: 15.61 GB
 Budget per query size and client: >=9000 ms split across 6 execution orders, >=5000 queries in each order
 
 === Sequential: one query at a time, pool of 10 connections ===
@@ -394,33 +394,33 @@ query_1 (pooled over 6 execution orders)
 ┌─────────┬────────────────────────────────────┬──────────────────┬──────────────────┬────────────────────────┬───────────┬─────────┐
 │ (index) │ Task name                          │ Latency avg (ns) │ Latency med (ns) │ Throughput avg (ops/s) │ Queries/s │ Samples │
 ├─────────┼────────────────────────────────────┼──────────────────┼──────────────────┼────────────────────────┼───────────┼─────────┤
-│ 0       │ 'pg-native (brianc/node-postgres)' │ '121906 ± 0.16%' │ '117940'         │ 8203                   │ 8203      │ 73830   │
-│ 1       │ 'pg (brianc/node-postgres)'        │ '128695 ± 0.30%' │ '124020'         │ 7770                   │ 7770      │ 69936   │
-│ 2       │ 'postgres (porsager/postgres)'     │ '106459 ± 0.30%' │ '100917'         │ 9393                   │ 9393      │ 84543   │
+│ 0       │ 'pg-native (brianc/node-postgres)' │ '67000 ± 0.24%'  │ '63425'          │ 14925                  │ 14925     │ 134332  │
+│ 1       │ 'pg (brianc/node-postgres)'        │ '71358 ± 0.33%'  │ '66911'          │ 14014                  │ 14014     │ 126128  │
+│ 2       │ 'postgres (porsager/postgres)'     │ '58547 ± 0.37%'  │ '54162'          │ 17080                  │ 17080     │ 153724  │
 └─────────┴────────────────────────────────────┴──────────────────┴──────────────────┴────────────────────────┴───────────┴─────────┘
-🏆 Winner: postgres (porsager/postgres) (100917 ns median, faster in all 6 execution orders)
+🏆 Winner: postgres (porsager/postgres) (54162 ns median, faster in all 6 execution orders)
 
 
 query_100 (pooled over 6 execution orders)
 ┌─────────┬────────────────────────────────────┬──────────────────┬──────────────────┬────────────────────────┬───────────┬─────────┐
 │ (index) │ Task name                          │ Latency avg (ns) │ Latency med (ns) │ Throughput avg (ops/s) │ Queries/s │ Samples │
 ├─────────┼────────────────────────────────────┼──────────────────┼──────────────────┼────────────────────────┼───────────┼─────────┤
-│ 0       │ 'pg-native (brianc/node-postgres)' │ '235255 ± 0.21%' │ '226471'         │ 4251                   │ 4251      │ 38258   │
-│ 1       │ 'pg (brianc/node-postgres)'        │ '237100 ± 0.26%' │ '225459'         │ 4218                   │ 4218      │ 37962   │
-│ 2       │ 'postgres (porsager/postgres)'     │ '156356 ± 0.21%' │ '149309'         │ 6396                   │ 6396      │ 57563   │
+│ 0       │ 'pg-native (brianc/node-postgres)' │ '154545 ± 0.23%' │ '148253'         │ 6471                   │ 6471      │ 58239   │
+│ 1       │ 'pg (brianc/node-postgres)'        │ '145244 ± 0.29%' │ '138309'         │ 6885                   │ 6885      │ 61967   │
+│ 2       │ 'postgres (porsager/postgres)'     │ '92313 ± 0.26%'  │ '87011'          │ 10833                  │ 10833     │ 97497   │
 └─────────┴────────────────────────────────────┴──────────────────┴──────────────────┴────────────────────────┴───────────┴─────────┘
-🏆 Winner: postgres (porsager/postgres) (149309 ns median, faster in all 6 execution orders)
+🏆 Winner: postgres (porsager/postgres) (87011 ns median, faster in all 6 execution orders)
 
 
 query_500 (pooled over 6 execution orders)
 ┌─────────┬────────────────────────────────────┬──────────────────┬──────────────────┬────────────────────────┬───────────┬─────────┐
 │ (index) │ Task name                          │ Latency avg (ns) │ Latency med (ns) │ Throughput avg (ops/s) │ Queries/s │ Samples │
 ├─────────┼────────────────────────────────────┼──────────────────┼──────────────────┼────────────────────────┼───────────┼─────────┤
-│ 0       │ 'pg-native (brianc/node-postgres)' │ '617403 ± 0.11%' │ '608832'         │ 1620                   │ 1620      │ 30000   │
-│ 1       │ 'pg (brianc/node-postgres)'        │ '559761 ± 0.16%' │ '547869'         │ 1786                   │ 1786      │ 30000   │
-│ 2       │ 'postgres (porsager/postgres)'     │ '284947 ± 0.20%' │ '272367'         │ 3509                   │ 3509      │ 31588   │
+│ 0       │ 'pg-native (brianc/node-postgres)' │ '442595 ± 0.16%' │ '434407'         │ 2259                   │ 2259      │ 30000   │
+│ 1       │ 'pg (brianc/node-postgres)'        │ '377129 ± 0.23%' │ '365152'         │ 2652                   │ 2652      │ 30000   │
+│ 2       │ 'postgres (porsager/postgres)'     │ '187302 ± 0.26%' │ '179411'         │ 5339                   │ 5339      │ 48055   │
 └─────────┴────────────────────────────────────┴──────────────────┴──────────────────┴────────────────────────┴───────────┴─────────┘
-🏆 Winner: postgres (porsager/postgres) (272367 ns median, faster in all 6 execution orders)
+🏆 Winner: postgres (porsager/postgres) (179411 ns median, faster in all 6 execution orders)
 
 === Pipelined: 10 concurrent queries on a single connection ===
 
@@ -429,33 +429,33 @@ query_1_pipelined_x10 (pooled over 6 execution orders)
 ┌─────────┬────────────────────────────────────┬──────────────────┬──────────────────┬────────────────────────┬───────────┬─────────┐
 │ (index) │ Task name                          │ Latency avg (ns) │ Latency med (ns) │ Throughput avg (ops/s) │ Queries/s │ Samples │
 ├─────────┼────────────────────────────────────┼──────────────────┼──────────────────┼────────────────────────┼───────────┼─────────┤
-│ 0       │ 'pg-native (brianc/node-postgres)' │ '557516 ± 0.48%' │ '542620'         │ 1794                   │ 17937     │ 16147   │
-│ 1       │ 'pg (brianc/node-postgres)'        │ '497646 ± 1.01%' │ '468362'         │ 2009                   │ 20095     │ 18087   │
-│ 2       │ 'postgres (porsager/postgres)'     │ '476106 ± 0.31%' │ '463853'         │ 2100                   │ 21004     │ 18907   │
+│ 0       │ 'pg-native (brianc/node-postgres)' │ '347647 ± 0.49%' │ '337410'         │ 2876                   │ 28765     │ 25892   │
+│ 1       │ 'pg (brianc/node-postgres)'        │ '319407 ± 1.01%' │ '298711'         │ 3131                   │ 31308     │ 28179   │
+│ 2       │ 'postgres (porsager/postgres)'     │ '304604 ± 0.30%' │ '296478'         │ 3283                   │ 32829     │ 29550   │
 └─────────┴────────────────────────────────────┴──────────────────┴──────────────────┴────────────────────────┴───────────┴─────────┘
-🏆 Winner: postgres (porsager/postgres) (463853 ns median, faster in all 6 execution orders)
+🤝 No clear winner, not faster in every execution order - lowest median: postgres (porsager/postgres) (296478 ns); lowest mean: postgres (porsager/postgres) (304604 ns)
 
 
 query_100_pipelined_x10 (pooled over 6 execution orders)
-┌─────────┬────────────────────────────────────┬───────────────────┬──────────────────┬────────────────────────┬───────────┬─────────┐
-│ (index) │ Task name                          │ Latency avg (ns)  │ Latency med (ns) │ Throughput avg (ops/s) │ Queries/s │ Samples │
-├─────────┼────────────────────────────────────┼───────────────────┼──────────────────┼────────────────────────┼───────────┼─────────┤
-│ 0       │ 'pg-native (brianc/node-postgres)' │ '1076221 ± 0.35%' │ '1040596'        │ 929                    │ 9292      │ 8365    │
-│ 1       │ 'pg (brianc/node-postgres)'        │ '1183208 ± 2.16%' │ '961018'         │ 845                    │ 8452      │ 7610    │
-│ 2       │ 'postgres (porsager/postgres)'     │ '820996 ± 0.28%'  │ '804397'         │ 1218                   │ 12180     │ 10966   │
-└─────────┴────────────────────────────────────┴───────────────────┴──────────────────┴────────────────────────┴───────────┴─────────┘
-🏆 Winner: postgres (porsager/postgres) (804397 ns median, faster in all 6 execution orders)
+┌─────────┬────────────────────────────────────┬──────────────────┬──────────────────┬────────────────────────┬───────────┬─────────┐
+│ (index) │ Task name                          │ Latency avg (ns) │ Latency med (ns) │ Throughput avg (ops/s) │ Queries/s │ Samples │
+├─────────┼────────────────────────────────────┼──────────────────┼──────────────────┼────────────────────────┼───────────┼─────────┤
+│ 0       │ 'pg-native (brianc/node-postgres)' │ '776054 ± 0.36%' │ '746478'         │ 1289                   │ 12886     │ 11600   │
+│ 1       │ 'pg (brianc/node-postgres)'        │ '863385 ± 2.44%' │ '648450'         │ 1158                   │ 11582     │ 10426   │
+│ 2       │ 'postgres (porsager/postgres)'     │ '537870 ± 0.29%' │ '527597'         │ 1859                   │ 18592     │ 16736   │
+└─────────┴────────────────────────────────────┴──────────────────┴──────────────────┴────────────────────────┴───────────┴─────────┘
+🏆 Winner: postgres (porsager/postgres) (527597 ns median, faster in all 6 execution orders)
 
 
 query_500_pipelined_x10 (pooled over 6 execution orders)
 ┌─────────┬────────────────────────────────────┬───────────────────┬──────────────────┬────────────────────────┬───────────┬─────────┐
 │ (index) │ Task name                          │ Latency avg (ns)  │ Latency med (ns) │ Throughput avg (ops/s) │ Queries/s │ Samples │
 ├─────────┼────────────────────────────────────┼───────────────────┼──────────────────┼────────────────────────┼───────────┼─────────┤
-│ 0       │ 'pg-native (brianc/node-postgres)' │ '4085788 ± 0.15%' │ '4041240'        │ 245                    │ 2448      │ 3000    │
-│ 1       │ 'pg (brianc/node-postgres)'        │ '4744708 ± 1.96%' │ '3869270'        │ 211                    │ 2108      │ 3000    │
-│ 2       │ 'postgres (porsager/postgres)'     │ '2185809 ± 0.44%' │ '2126949'        │ 457                    │ 4575      │ 4120    │
+│ 0       │ 'pg-native (brianc/node-postgres)' │ '3073676 ± 0.22%' │ '3021013'        │ 325                    │ 3253      │ 3000    │
+│ 1       │ 'pg (brianc/node-postgres)'        │ '3571596 ± 2.40%' │ '2721721'        │ 280                    │ 2800      │ 3000    │
+│ 2       │ 'postgres (porsager/postgres)'     │ '1508082 ± 0.27%' │ '1482749'        │ 663                    │ 6631      │ 5971    │
 └─────────┴────────────────────────────────────┴───────────────────┴──────────────────┴────────────────────────┴───────────┴─────────┘
-🏆 Winner: postgres (porsager/postgres) (2126949 ns median, faster in all 6 execution orders)
+🏆 Winner: postgres (porsager/postgres) (1482749 ns median, faster in all 6 execution orders)
 
 
 === Final ranking ===
@@ -468,33 +468,33 @@ Sequential (3 groups)
 │ (index) │      │ Task name                          │ Relative latency │ Slower than best │ Fastest median │ Outright wins │
 ├─────────┼──────┼────────────────────────────────────┼──────────────────┼──────────────────┼────────────────┼───────────────┤
 │ 0       │ '🥇' │ 'postgres (porsager/postgres)'     │ '1.000'          │ '-'              │ '3/3'          │ '3/3'         │
-│ 1       │ '🥈' │ 'pg (brianc/node-postgres)'        │ '1.551'          │ '+55.1%'         │ '0/3'          │ '0/3'         │
-│ 2       │ '🥉' │ 'pg-native (brianc/node-postgres)' │ '1.582'          │ '+58.2%'         │ '0/3'          │ '0/3'         │
+│ 1       │ '🥈' │ 'pg (brianc/node-postgres)'        │ '1.587'          │ '+58.7%'         │ '0/3'          │ '0/3'         │
+│ 2       │ '🥉' │ 'pg-native (brianc/node-postgres)' │ '1.690'          │ '+69.0%'         │ '0/3'          │ '0/3'         │
 └─────────┴──────┴────────────────────────────────────┴──────────────────┴──────────────────┴────────────────┴───────────────┘
 
 Pipelined x10 (3 groups)
 ┌─────────┬──────┬────────────────────────────────────┬──────────────────┬──────────────────┬────────────────┬───────────────┐
 │ (index) │      │ Task name                          │ Relative latency │ Slower than best │ Fastest median │ Outright wins │
 ├─────────┼──────┼────────────────────────────────────┼──────────────────┼──────────────────┼────────────────┼───────────────┤
-│ 0       │ '🥇' │ 'postgres (porsager/postgres)'     │ '1.000'          │ '-'              │ '3/3'          │ '3/3'         │
-│ 1       │ '🥈' │ 'pg (brianc/node-postgres)'        │ '1.300'          │ '+30.0%'         │ '0/3'          │ '0/3'         │
-│ 2       │ '🥉' │ 'pg-native (brianc/node-postgres)' │ '1.422'          │ '+42.2%'         │ '0/3'          │ '0/3'         │
+│ 0       │ '🥇' │ 'postgres (porsager/postgres)'     │ '1.000'          │ '-'              │ '3/3'          │ '2/3'         │
+│ 1       │ '🥈' │ 'pg (brianc/node-postgres)'        │ '1.315'          │ '+31.5%'         │ '0/3'          │ '0/3'         │
+│ 2       │ '🥉' │ 'pg-native (brianc/node-postgres)' │ '1.486'          │ '+48.6%'         │ '0/3'          │ '0/3'         │
 └─────────┴──────┴────────────────────────────────────┴──────────────────┴──────────────────┴────────────────┴───────────────┘
 
 Overall (6 groups)
 ┌─────────┬──────┬────────────────────────────────────┬──────────────────┬──────────────────┬────────────────┬───────────────┐
 │ (index) │      │ Task name                          │ Relative latency │ Slower than best │ Fastest median │ Outright wins │
 ├─────────┼──────┼────────────────────────────────────┼──────────────────┼──────────────────┼────────────────┼───────────────┤
-│ 0       │ '🥇' │ 'postgres (porsager/postgres)'     │ '1.000'          │ '-'              │ '6/6'          │ '6/6'         │
-│ 1       │ '🥈' │ 'pg (brianc/node-postgres)'        │ '1.420'          │ '+42.0%'         │ '0/6'          │ '0/6'         │
-│ 2       │ '🥉' │ 'pg-native (brianc/node-postgres)' │ '1.500'          │ '+50.0%'         │ '0/6'          │ '0/6'         │
+│ 0       │ '🥇' │ 'postgres (porsager/postgres)'     │ '1.000'          │ '-'              │ '6/6'          │ '5/6'         │
+│ 1       │ '🥈' │ 'pg (brianc/node-postgres)'        │ '1.445'          │ '+44.5%'         │ '0/6'          │ '0/6'         │
+│ 2       │ '🥉' │ 'pg-native (brianc/node-postgres)' │ '1.585'          │ '+58.5%'         │ '0/6'          │ '0/6'         │
 └─────────┴──────┴────────────────────────────────────┴──────────────────┴──────────────────┴────────────────┴───────────────┘
 ```
 
 </details>
 
 <details>
-<summary>Run 3: AMD EPYC 9V74 80-Core Processor</summary>
+<summary>Run 3: Intel(R) Xeon(R) 6975P-C</summary>
 
 ```shell
 Running benchmarks... 
@@ -502,17 +502,17 @@ GC is exposed
 Pool size: 10
 Dependencies versions:
 {
-  "tinybench": "6.2.4",
+  "tinybench": "6.2.5",
   "pg": "8.23.1",
   "pg-native": "3.9.1",
   "libpq": "1.11.0",
   "pg-types": "4.1.0",
-  "postgres": "4.1.1"
+  "postgres": "4.2.0"
 }
 Database connectivity verified through: socket at /var/run/postgresql
 Pipeline mode: enabled for all clients
 PostgreSQL server: 18.7
-nodejs v26.13.1, CPU: AMD EPYC 9V74 80-Core Processor Cores: 4, RAM: 15.61 GB
+nodejs v26.14.0, CPU: Intel(R) Xeon(R) 6975P-C Cores: 4, RAM: 15.33 GB
 Budget per query size and client: >=9000 ms split across 6 execution orders, >=5000 queries in each order
 
 === Sequential: one query at a time, pool of 10 connections ===
@@ -522,33 +522,33 @@ query_1 (pooled over 6 execution orders)
 ┌─────────┬────────────────────────────────────┬──────────────────┬──────────────────┬────────────────────────┬───────────┬─────────┐
 │ (index) │ Task name                          │ Latency avg (ns) │ Latency med (ns) │ Throughput avg (ops/s) │ Queries/s │ Samples │
 ├─────────┼────────────────────────────────────┼──────────────────┼──────────────────┼────────────────────────┼───────────┼─────────┤
-│ 0       │ 'pg-native (brianc/node-postgres)' │ '66889 ± 0.26%'  │ '63133'          │ 14950                  │ 14950     │ 134554  │
-│ 1       │ 'pg (brianc/node-postgres)'        │ '69476 ± 0.29%'  │ '65507'          │ 14393                  │ 14393     │ 129544  │
-│ 2       │ 'postgres (porsager/postgres)'     │ '58422 ± 0.35%'  │ '54630'          │ 17117                  │ 17117     │ 154054  │
+│ 0       │ 'pg-native (brianc/node-postgres)' │ '39210 ± 0.25%'  │ '33364'          │ 25503                  │ 25503     │ 229537  │
+│ 1       │ 'pg (brianc/node-postgres)'        │ '39499 ± 0.39%'  │ '33382'          │ 25317                  │ 25317     │ 227855  │
+│ 2       │ 'postgres (porsager/postgres)'     │ '32330 ± 0.35%'  │ '25769'          │ 30931                  │ 30931     │ 278381  │
 └─────────┴────────────────────────────────────┴──────────────────┴──────────────────┴────────────────────────┴───────────┴─────────┘
-🏆 Winner: postgres (porsager/postgres) (54630 ns median, faster in all 6 execution orders)
+🏆 Winner: postgres (porsager/postgres) (25769 ns median, faster in all 6 execution orders)
 
 
 query_100 (pooled over 6 execution orders)
 ┌─────────┬────────────────────────────────────┬──────────────────┬──────────────────┬────────────────────────┬───────────┬─────────┐
 │ (index) │ Task name                          │ Latency avg (ns) │ Latency med (ns) │ Throughput avg (ops/s) │ Queries/s │ Samples │
 ├─────────┼────────────────────────────────────┼──────────────────┼──────────────────┼────────────────────────┼───────────┼─────────┤
-│ 0       │ 'pg-native (brianc/node-postgres)' │ '151576 ± 0.25%' │ '146036'         │ 6597                   │ 6597      │ 59380   │
-│ 1       │ 'pg (brianc/node-postgres)'        │ '147740 ± 0.31%' │ '141068'         │ 6769                   │ 6769      │ 60922   │
-│ 2       │ 'postgres (porsager/postgres)'     │ '94757 ± 0.26%'  │ '89222'          │ 10553                  │ 10553     │ 94984   │
+│ 0       │ 'pg-native (brianc/node-postgres)' │ '109753 ± 0.21%' │ '112340'         │ 9111                   │ 9111      │ 82005   │
+│ 1       │ 'pg (brianc/node-postgres)'        │ '107421 ± 0.27%' │ '105639'         │ 9309                   │ 9309      │ 83784   │
+│ 2       │ 'postgres (porsager/postgres)'     │ '66933 ± 0.26%'  │ '62226'          │ 14940                  │ 14940     │ 134466  │
 └─────────┴────────────────────────────────────┴──────────────────┴──────────────────┴────────────────────────┴───────────┴─────────┘
-🏆 Winner: postgres (porsager/postgres) (89222 ns median, faster in all 6 execution orders)
+🏆 Winner: postgres (porsager/postgres) (62226 ns median, faster in all 6 execution orders)
 
 
 query_500 (pooled over 6 execution orders)
 ┌─────────┬────────────────────────────────────┬──────────────────┬──────────────────┬────────────────────────┬───────────┬─────────┐
 │ (index) │ Task name                          │ Latency avg (ns) │ Latency med (ns) │ Throughput avg (ops/s) │ Queries/s │ Samples │
 ├─────────┼────────────────────────────────────┼──────────────────┼──────────────────┼────────────────────────┼───────────┼─────────┤
-│ 0       │ 'pg-native (brianc/node-postgres)' │ '438042 ± 0.16%' │ '430345'         │ 2283                   │ 2283      │ 30000   │
-│ 1       │ 'pg (brianc/node-postgres)'        │ '386836 ± 0.24%' │ '374573'         │ 2585                   │ 2585      │ 30000   │
-│ 2       │ 'postgres (porsager/postgres)'     │ '191360 ± 0.28%' │ '183551'         │ 5226                   │ 5226      │ 47034   │
+│ 0       │ 'pg-native (brianc/node-postgres)' │ '357423 ± 0.14%' │ '353198'         │ 2798                   │ 2798      │ 30000   │
+│ 1       │ 'pg (brianc/node-postgres)'        │ '337548 ± 0.25%' │ '332127'         │ 2963                   │ 2963      │ 30000   │
+│ 2       │ 'postgres (porsager/postgres)'     │ '175948 ± 0.24%' │ '171353'         │ 5683                   │ 5683      │ 51155   │
 └─────────┴────────────────────────────────────┴──────────────────┴──────────────────┴────────────────────────┴───────────┴─────────┘
-🏆 Winner: postgres (porsager/postgres) (183551 ns median, faster in all 6 execution orders)
+🏆 Winner: postgres (porsager/postgres) (171353 ns median, faster in all 6 execution orders)
 
 === Pipelined: 10 concurrent queries on a single connection ===
 
@@ -557,33 +557,33 @@ query_1_pipelined_x10 (pooled over 6 execution orders)
 ┌─────────┬────────────────────────────────────┬──────────────────┬──────────────────┬────────────────────────┬───────────┬─────────┐
 │ (index) │ Task name                          │ Latency avg (ns) │ Latency med (ns) │ Throughput avg (ops/s) │ Queries/s │ Samples │
 ├─────────┼────────────────────────────────────┼──────────────────┼──────────────────┼────────────────────────┼───────────┼─────────┤
-│ 0       │ 'pg-native (brianc/node-postgres)' │ '350150 ± 0.50%' │ '340283'         │ 2856                   │ 28559     │ 25706   │
-│ 1       │ 'pg (brianc/node-postgres)'        │ '320113 ± 1.00%' │ '301405'         │ 3124                   │ 31239     │ 28118   │
-│ 2       │ 'postgres (porsager/postgres)'     │ '314173 ± 0.36%' │ '301676'         │ 3183                   │ 31830     │ 28651   │
+│ 0       │ 'pg-native (brianc/node-postgres)' │ '211670 ± 0.35%' │ '206907'         │ 4724                   │ 47243     │ 42522   │
+│ 1       │ 'pg (brianc/node-postgres)'        │ '175993 ± 0.57%' │ '162057'         │ 5682                   │ 56820     │ 51141   │
+│ 2       │ 'postgres (porsager/postgres)'     │ '174103 ± 0.30%' │ '170494'         │ 5744                   │ 57437     │ 51696   │
 └─────────┴────────────────────────────────────┴──────────────────┴──────────────────┴────────────────────────┴───────────┴─────────┘
-🤝 No clear winner, not faster in every execution order - lowest median: pg (brianc/node-postgres) (301405 ns); lowest mean: postgres (porsager/postgres) (314173 ns)
+🏆 Winner: pg (brianc/node-postgres) (162057 ns median, faster in all 6 execution orders)
 
 
 query_100_pipelined_x10 (pooled over 6 execution orders)
 ┌─────────┬────────────────────────────────────┬──────────────────┬──────────────────┬────────────────────────┬───────────┬─────────┐
 │ (index) │ Task name                          │ Latency avg (ns) │ Latency med (ns) │ Throughput avg (ops/s) │ Queries/s │ Samples │
 ├─────────┼────────────────────────────────────┼──────────────────┼──────────────────┼────────────────────────┼───────────┼─────────┤
-│ 0       │ 'pg-native (brianc/node-postgres)' │ '768042 ± 0.34%' │ '741635'         │ 1302                   │ 13020     │ 11721   │
-│ 1       │ 'pg (brianc/node-postgres)'        │ '855898 ± 2.40%' │ '652503'         │ 1168                   │ 11684     │ 10531   │
-│ 2       │ 'postgres (porsager/postgres)'     │ '553367 ± 0.32%' │ '540588'         │ 1807                   │ 18071     │ 16267   │
+│ 0       │ 'pg-native (brianc/node-postgres)' │ '658990 ± 0.31%' │ '608832'         │ 1517                   │ 15175     │ 13660   │
+│ 1       │ 'pg (brianc/node-postgres)'        │ '730495 ± 1.47%' │ '570060'         │ 1369                   │ 13689     │ 12322   │
+│ 2       │ 'postgres (porsager/postgres)'     │ '428691 ± 0.31%' │ '404915'         │ 2333                   │ 23327     │ 20997   │
 └─────────┴────────────────────────────────────┴──────────────────┴──────────────────┴────────────────────────┴───────────┴─────────┘
-🏆 Winner: postgres (porsager/postgres) (540588 ns median, faster in all 6 execution orders)
+🏆 Winner: postgres (porsager/postgres) (404915 ns median, faster in all 6 execution orders)
 
 
 query_500_pipelined_x10 (pooled over 6 execution orders)
 ┌─────────┬────────────────────────────────────┬───────────────────┬──────────────────┬────────────────────────┬───────────┬─────────┐
 │ (index) │ Task name                          │ Latency avg (ns)  │ Latency med (ns) │ Throughput avg (ops/s) │ Queries/s │ Samples │
 ├─────────┼────────────────────────────────────┼───────────────────┼──────────────────┼────────────────────────┼───────────┼─────────┤
-│ 0       │ 'pg-native (brianc/node-postgres)' │ '3044581 ± 0.22%' │ '2998566'        │ 328                    │ 3285      │ 3000    │
-│ 1       │ 'pg (brianc/node-postgres)'        │ '3581228 ± 2.40%' │ '2777639'        │ 279                    │ 2792      │ 3000    │
-│ 2       │ 'postgres (porsager/postgres)'     │ '1514817 ± 0.27%' │ '1489569'        │ 660                    │ 6601      │ 5944    │
+│ 0       │ 'pg-native (brianc/node-postgres)' │ '2805547 ± 0.42%' │ '2582258'        │ 356                    │ 3564      │ 3238    │
+│ 1       │ 'pg (brianc/node-postgres)'        │ '3172072 ± 1.64%' │ '2495902'        │ 315                    │ 3153      │ 3006    │
+│ 2       │ 'postgres (porsager/postgres)'     │ '1404173 ± 0.39%' │ '1300281'        │ 712                    │ 7122      │ 6412    │
 └─────────┴────────────────────────────────────┴───────────────────┴──────────────────┴────────────────────────┴───────────┴─────────┘
-🏆 Winner: postgres (porsager/postgres) (1489569 ns median, faster in all 6 execution orders)
+🏆 Winner: postgres (porsager/postgres) (1300281 ns median, faster in all 6 execution orders)
 
 
 === Final ranking ===
@@ -596,26 +596,26 @@ Sequential (3 groups)
 │ (index) │      │ Task name                          │ Relative latency │ Slower than best │ Fastest median │ Outright wins │
 ├─────────┼──────┼────────────────────────────────────┼──────────────────┼──────────────────┼────────────────┼───────────────┤
 │ 0       │ '🥇' │ 'postgres (porsager/postgres)'     │ '1.000'          │ '-'              │ '3/3'          │ '3/3'         │
-│ 1       │ '🥈' │ 'pg (brianc/node-postgres)'        │ '1.570'          │ '+57.0%'         │ '0/3'          │ '0/3'         │
-│ 2       │ '🥉' │ 'pg-native (brianc/node-postgres)' │ '1.643'          │ '+64.3%'         │ '0/3'          │ '0/3'         │
+│ 1       │ '🥈' │ 'pg (brianc/node-postgres)'        │ '1.621'          │ '+62.1%'         │ '0/3'          │ '0/3'         │
+│ 2       │ '🥉' │ 'pg-native (brianc/node-postgres)' │ '1.689'          │ '+68.9%'         │ '0/3'          │ '0/3'         │
 └─────────┴──────┴────────────────────────────────────┴──────────────────┴──────────────────┴────────────────┴───────────────┘
 
 Pipelined x10 (3 groups)
 ┌─────────┬──────┬────────────────────────────────────┬──────────────────┬──────────────────┬────────────────┬───────────────┐
 │ (index) │      │ Task name                          │ Relative latency │ Slower than best │ Fastest median │ Outright wins │
 ├─────────┼──────┼────────────────────────────────────┼──────────────────┼──────────────────┼────────────────┼───────────────┤
-│ 0       │ '🥇' │ 'postgres (porsager/postgres)'     │ '1.000'          │ '-'              │ '2/3'          │ '2/3'         │
-│ 1       │ '🥈' │ 'pg (brianc/node-postgres)'        │ '1.311'          │ '+31.0%'         │ '1/3'          │ '0/3'         │
-│ 2       │ '🥉' │ 'pg-native (brianc/node-postgres)' │ '1.461'          │ '+46.0%'         │ '0/3'          │ '0/3'         │
+│ 0       │ '🥇' │ 'postgres (porsager/postgres)'     │ '1.017'          │ '-'              │ '2/3'          │ '2/3'         │
+│ 1       │ '🥈' │ 'pg (brianc/node-postgres)'        │ '1.393'          │ '+37.0%'         │ '1/3'          │ '1/3'         │
+│ 2       │ '🥉' │ 'pg-native (brianc/node-postgres)' │ '1.562'          │ '+53.6%'         │ '0/3'          │ '0/3'         │
 └─────────┴──────┴────────────────────────────────────┴──────────────────┴──────────────────┴────────────────┴───────────────┘
 
 Overall (6 groups)
 ┌─────────┬──────┬────────────────────────────────────┬──────────────────┬──────────────────┬────────────────┬───────────────┐
 │ (index) │      │ Task name                          │ Relative latency │ Slower than best │ Fastest median │ Outright wins │
 ├─────────┼──────┼────────────────────────────────────┼──────────────────┼──────────────────┼────────────────┼───────────────┤
-│ 0       │ '🥇' │ 'postgres (porsager/postgres)'     │ '1.000'          │ '-'              │ '5/6'          │ '5/6'         │
-│ 1       │ '🥈' │ 'pg (brianc/node-postgres)'        │ '1.434'          │ '+43.4%'         │ '1/6'          │ '0/6'         │
-│ 2       │ '🥉' │ 'pg-native (brianc/node-postgres)' │ '1.549'          │ '+54.9%'         │ '0/6'          │ '0/6'         │
+│ 0       │ '🥇' │ 'postgres (porsager/postgres)'     │ '1.008'          │ '-'              │ '5/6'          │ '5/6'         │
+│ 1       │ '🥈' │ 'pg (brianc/node-postgres)'        │ '1.503'          │ '+49.0%'         │ '1/6'          │ '1/6'         │
+│ 2       │ '🥉' │ 'pg-native (brianc/node-postgres)' │ '1.624'          │ '+61.1%'         │ '0/6'          │ '0/6'         │
 └─────────┴──────┴────────────────────────────────────┴──────────────────┴──────────────────┴────────────────┴───────────────┘
 ```
 
