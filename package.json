@@ -27,8 +27,8 @@
   "dependencies": {
     "pg": "^8.23.1",
     "pg-native": "^3.9.1",
-    "postgres": "^4.3.0",
-    "tinybench": "^6.2.5"
+    "postgres": "^4.4.0",
+    "tinybench": "^6.2.6"
   },
   "overrides": {
     "pg-types": "^4.1.0"
